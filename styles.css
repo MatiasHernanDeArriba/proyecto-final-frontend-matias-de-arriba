@@ -1,0 +1,284 @@
+:root {
+  --verde: #23402B;
+  --verde-claro: #DDE8C8;
+  --fondo: #F1F5EA;
+  --amarillo: #F2C230;
+  --texto: #1B2A1F;
+  --radio: 10px;
+  --foco: var(--verde);
+}
+
+/* Bootstrap ya aplica box-sizing: border-box. No usamos "* { margin: 0 }" porque
+   los selectores de elemento de Bootstrap (h1, p, ul) tendrían más peso que "*". */
+html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+
+body {
+  font-family: "Figtree", sans-serif;
+  background: var(--fondo);
+  color: var(--texto);
+  line-height: 1.6;
+}
+
+h1, h2, h3, .logo {
+  font-family: "Bricolage Grotesque", sans-serif;
+  line-height: 1.15;
+  margin: 0;
+}
+
+/* ---------- Foco visible (teclado) ---------- */
+/* En fondos oscuros el foco es amarillo; en fondos claros, verde. */
+.site-header, .hero, .site-footer { --foco: var(--amarillo); }
+
+a:focus-visible, button:focus-visible, input:focus-visible,
+textarea:focus-visible, .btn:focus-visible {
+  outline: 3px solid var(--foco);
+  outline-offset: 2px;
+  box-shadow: none;
+}
+
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  z-index: 2000;
+  background: var(--amarillo);
+  color: var(--verde);
+  font-weight: 700;
+  padding: 0.6rem 1rem;
+  border-radius: var(--radio);
+  text-decoration: none;
+}
+.skip-link:focus { top: 1rem; }
+
+/* ---------- Header y navegación ---------- */
+.site-header {
+  background: var(--verde);
+  color: #fff;
+  padding: 1rem 2rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+.logo { color: var(--amarillo); font-size: 1.6rem; font-weight: 800; text-decoration: none; }
+.nav-list {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.5rem;
+  margin: 0;
+  padding: 0;
+}
+.nav-list a { color: #fff; text-decoration: none; font-weight: 500; }
+.nav-list a:hover { color: var(--amarillo); }
+
+/* ---------- Secciones ---------- */
+main > section { padding: 4rem 2rem; max-width: 1100px; margin: 0 auto; }
+h2 { font-size: 2rem; margin-bottom: 1.5rem; color: var(--verde); }
+
+/* ---------- Botón de marca (sobre .btn de Bootstrap, con sus variables) ---------- */
+.btn-cebador {
+  --bs-btn-color: var(--verde);
+  --bs-btn-bg: var(--amarillo);
+  --bs-btn-border-color: var(--amarillo);
+  --bs-btn-hover-color: var(--verde);
+  --bs-btn-hover-bg: #E0B122;
+  --bs-btn-hover-border-color: #E0B122;
+  --bs-btn-active-color: var(--verde);
+  --bs-btn-active-bg: #D1A41C;
+  --bs-btn-active-border-color: #D1A41C;
+  --bs-btn-disabled-color: var(--verde);
+  --bs-btn-disabled-bg: var(--amarillo);
+  --bs-btn-disabled-border-color: var(--amarillo);
+  --bs-btn-padding-x: 1.6rem;
+  --bs-btn-padding-y: 0.8rem;
+  --bs-btn-font-weight: 700;
+  --bs-btn-border-radius: var(--radio);
+}
+.btn-cebador.btn-sm {
+  --bs-btn-padding-x: 1.1rem;
+  --bs-btn-padding-y: 0.5rem;
+  --bs-btn-font-size: 0.9rem;
+}
+.btn-carrito { --bs-btn-border-radius: var(--radio); }
+
+/* ---------- Hero (background con degradado) ---------- */
+main > .hero {
+  max-width: none;
+  padding: 7rem 2rem;
+  text-align: left;
+  color: #fff;
+  background: linear-gradient(135deg, #23402B 0%, #2F6B3A 60%, #4C8A3F 100%);
+}
+.hero h1 { font-size: clamp(2.4rem, 7vw, 4.5rem); font-weight: 800; max-width: 14ch; }
+.hero p { max-width: 46ch; margin: 1rem 0 2rem; font-size: 1.15rem; }
+.hero > * { max-width: 1100px; }
+.hero { padding-left: max(2rem, calc((100% - 1100px) / 2)); }
+
+/* ---------- Productos (Flexbox) ---------- */
+.cards { display: flex; flex-wrap: wrap; gap: 1.5rem; }
+.estado-carga { display: flex; align-items: center; gap: 0.75rem; }
+
+.card {
+  --bs-card-border-width: 0;
+  --bs-card-border-radius: var(--radio);
+  --bs-card-bg: #fff;
+  flex: 1 1 220px;
+  max-width: 300px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 1rem 1rem 1.25rem;
+}
+.card img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: 6px;
+}
+.card p { margin: 0; }
+.card .descripcion {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.card .precio { font-weight: 700; font-size: 1.2rem; margin-top: auto; }
+.card .btn { align-self: flex-start; }
+
+/* ---------- Reseñas (Grid) ---------- */
+.resenas-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-auto-flow: dense;
+  gap: 1.25rem;
+}
+.resena {
+  background: var(--verde-claro);
+  border-radius: var(--radio);
+  padding: 1.5rem;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.resena p { margin: 0; }
+.resena cite { font-style: normal; font-weight: 600; color: var(--verde); }
+.resena-destacada {
+  grid-column: span 2;
+  grid-row: span 2;
+  background: var(--verde);
+  color: #fff;
+  font-size: 1.35rem;
+}
+.resena-destacada cite { color: var(--amarillo); }
+
+/* ---------- Ubicación (iframe) ---------- */
+.ubicacion p { margin-bottom: 1rem; }
+.ubicacion iframe {
+  width: 100%;
+  height: 340px;
+  border: 0;
+  border-radius: var(--radio);
+}
+
+/* ---------- Contacto (responsivo con media queries) ---------- */
+.contacto {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 3rem;
+  align-items: start;
+}
+.contacto form { display: flex; flex-direction: column; gap: 0.5rem; }
+.contacto label { font-weight: 600; }
+.contacto input, .contacto textarea {
+  font: inherit;
+  padding: 0.7rem;
+  border: 2px solid var(--verde-claro);
+  border-radius: 8px;
+  background: #fff;
+}
+/* Las clases de estado de Bootstrap (.is-invalid) tienen más peso y pisan el borde */
+.contacto .form-control:focus { border-color: var(--verde); box-shadow: none; }
+.contacto button { margin-top: 0.75rem; align-self: flex-start; }
+#form-feedback:not(:empty) { margin-top: 0.5rem; }
+
+/* ---------- Carrito ---------- */
+.carrito-item {
+  display: grid;
+  grid-template-columns: 64px 1fr;
+  gap: 1rem;
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--verde-claro);
+}
+.carrito-item img {
+  width: 64px;
+  height: 64px;
+  object-fit: cover;
+  background: var(--fondo);
+  border-radius: 6px;
+}
+.carrito-item p { margin: 0; }
+.carrito-titulo { font-weight: 600; }
+.carrito-unitario { font-size: 0.9rem; color: #5B6B5F; }
+.carrito-controles {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+  margin-top: 0.5rem;
+}
+.cantidad-grupo { display: flex; align-items: center; gap: 0.25rem; }
+.cantidad-input { width: 4rem; text-align: center; }
+.carrito-subtotal { margin-left: auto; }
+
+.carrito-pie { border-top: 1px solid var(--verde-claro); padding: 1rem; }
+.carrito-total {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin: 0 0 1rem;
+  font-size: 1.25rem;
+}
+
+/* ---------- Footer ---------- */
+.site-footer {
+  background: var(--verde);
+  color: #fff;
+  text-align: center;
+  padding: 1.5rem 1rem;
+  font-size: 0.9rem;
+}
+.site-footer p { margin: 0; }
+
+/* ---------- Media queries ---------- */
+@media (max-width: 900px) {
+  .resenas-grid { grid-template-columns: repeat(2, 1fr); }
+  .resena-destacada { grid-column: span 2; grid-row: auto; }
+}
+
+@media (max-width: 768px) {
+  .contacto { grid-template-columns: 1fr; gap: 1.5rem; }
+  .site-header { padding: 1rem; }
+  main > section { padding: 3rem 1rem; }
+  .contacto button { align-self: stretch; text-align: center; }
+  .card { max-width: none; }
+}
+
+@media (max-width: 560px) {
+  .resenas-grid { grid-template-columns: 1fr; }
+  .resena-destacada { grid-column: auto; }
+  .nav-list { gap: 1rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}

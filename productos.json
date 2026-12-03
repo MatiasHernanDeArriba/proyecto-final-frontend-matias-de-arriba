@@ -1,0 +1,38 @@
+[
+  {
+    "id": 1,
+    "title": "Yerba Canarias Serena 500 g",
+    "price": 8900,
+    "description": "Yerba mate en paquete de 500 g, ideal para el mate de todos los días.",
+    "category": "yerba",
+    "image": "img/yerba.jpg",
+    "alt": "Paquete de yerba mate Canarias Serena de 500 gramos"
+  },
+  {
+    "id": 2,
+    "title": "Mate de madera",
+    "price": 12500,
+    "description": "Mate de madera con virola de acero grabada. Listo para cebar.",
+    "category": "mates",
+    "image": "img/mate.jpg",
+    "alt": "Mate de madera con borde de metal grabado y bombilla"
+  },
+  {
+    "id": 3,
+    "title": "Bombilla de acero",
+    "price": 6300,
+    "description": "Bombilla de acero inoxidable con filtro tipo cuchara.",
+    "category": "bombillas",
+    "image": "img/bombilla.jpg",
+    "alt": "Dos bombillas de acero inoxidable con filtro, sostenidas con una mano"
+  },
+  {
+    "id": 4,
+    "title": "Kit viajero",
+    "price": 24900,
+    "description": "Termo, vaso de acero y bombilla para llevar el mate a todos lados.",
+    "category": "kits",
+    "image": "img/kit.jpg",
+    "alt": "Termo negro, vaso de acero y bombilla sobre una mesa de madera"
+  }
+]
