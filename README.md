@@ -38,6 +38,6 @@ Los productos están en `productos.json` y se consumen con `fetch` desde `script
 ├── styles.css
 ├── script.js
 ├── productos.json
-├── img/            # imágenes SVG de los productos
+├── img/            # imágenes JPG de los productos y SVG del favicon
 └── README.md
 ```
