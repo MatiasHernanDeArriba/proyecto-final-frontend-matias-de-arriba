@@ -6,6 +6,9 @@ Ecommerce de yerba, mates y bombillas. Proyecto final del curso Front-End JS (Ta
 
 🔗 [Ver sitio publicado](https://matiashernandearriba.github.io/proyecto-final-frontend-matias-de-arriba/)
 
+<img width="1342" height="589" alt="image" src="https://github.com/user-attachments/assets/56f07b8f-3d3c-4b8b-9cdc-356ccdc6c39d" />
+
+
 ## Qué incluye
 
 - **Productos desde una API:** se piden con `fetch` + `async/await`, con manejo de errores (`response.ok`, mensaje al usuario y botón para reintentar).
