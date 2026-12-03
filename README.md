@@ -4,7 +4,7 @@ Ecommerce de yerba, mates y bombillas. Proyecto final del curso Front-End JS (Ta
 
 ## Sitio publicado
 
-[https://TU_USUARIO.github.io/TU_REPOSITORIO/](https://matiashernandearriba.github.io/proyecto-final-frontend-matias-de-arriba/)
+🔗 [Ver sitio publicado](https://matiashernandearriba.github.io/proyecto-final-frontend-matias-de-arriba/)
 
 ## Qué incluye
 
